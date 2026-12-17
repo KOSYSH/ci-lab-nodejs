@@ -6,6 +6,10 @@
 
 `index.js` expose `add` et `multiply`. Les tests du fichier `index.test.js` s’exécutent avec la commande `npm test`. Le verrou `package-lock.json` permet d’utiliser le cache npm dans Actions.
 
+![Version de Node.js et résultats de npm test dans le terminal intégré de VS Code](captures/04-terminal.png)
+
+`node --version` indique la version locale. `npm test` confirme les trois cas, dont la multiplication par zéro. Le workflow utilise Node.js 18, comme dans l’énoncé.
+
 ## Créer le workflow et vérifier le premier push
 
 Le fichier [ci.yml](.github/workflows/ci.yml) est placé dans `.github/workflows/`. Le premier workflow utilisait un job Ubuntu pour récupérer le code et écrire un message de validation.
