@@ -3,6 +3,8 @@ name: CI Pipeline
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -13,5 +15,12 @@ jobs:
     steps:
       - name: Checkout du code
         uses: actions/checkout@v4
-      - name: Afficher un message
-        run: echo "Bonjour depuis GitHub Actions !"
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: npm
+      - name: Installer les dépendances
+        run: npm install
+      - name: Exécuter les tests
+        run: npm test
